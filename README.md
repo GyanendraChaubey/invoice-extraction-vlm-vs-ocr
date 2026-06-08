@@ -30,6 +30,33 @@ Extracts 9 structured fields from invoice images using two approaches and writes
 [`osamahosamabdellatif/high-quality-invoice-images-for-ocr`](https://www.kaggle.com/datasets/osamahosamabdellatif/high-quality-invoice-images-for-ocr)  
 (batch1-0331 to batch1-0381, placed in the `data/` folder)
 
+## Comparison Report
+
+Run `compare_report.py` to generate a side-by-side comparison of both outputs:
+
+```bash
+python3 compare_report.py
+```
+
+This produces a console summary and a detailed `comparison_report.html` with per-invoice, per-field diffs.
+
+### Results (51 invoices × 9 fields)
+
+| Field | OCR+LLM vs VLM Agreement |
+|---|---|
+| `seller_tax_id` | 51/51 — **100.0%** |
+| `client_tax_id` | 51/51 — **100.0%** |
+| `invoice_number` | 51/51 — **100.0%** |
+| `invoice_date` | 51/51 — **100.0%** |
+| `vat` | 51/51 — **100.0%** |
+| `gross_worth` | 51/51 — **100.0%** |
+| `net_worth` | 50/51 — 98.0% |
+| `seller_name` | 48/51 — 94.1% |
+| `client_name` | 47/51 — 92.2% |
+| **Overall** | **451/459 — 98.3%** |
+
+Both approaches agree on **98.3%** of all extracted values. Minor disagreements in `seller_name` and `client_name` are typically formatting differences (comma placement in multi-word company names). Monetary fields are normalised before comparison — currency symbols and European vs US number formats are handled transparently.
+
 ## Project Structure
 
 ```
@@ -38,9 +65,11 @@ Extracts 9 structured fields from invoice images using two approaches and writes
 ├── extract_vlm.py         # Version 1: Pure VLM extraction
 ├── extract_ocr.py         # Version 2: OCR + LLM extraction
 ├── invoice_utils.py       # Shared utilities (image loader, CSV writer, constants)
+├── compare_report.py      # Side-by-side comparison of both outputs
 ├── .env                   # API keys (not committed)
 ├── output_vlm.csv         # Output from extract_vlm.py
-└── output_ocr.csv         # Output from extract_ocr.py
+├── output_ocr.csv         # Output from extract_ocr.py
+└── comparison_report.html # Generated HTML comparison report
 ```
 
 ## Setup

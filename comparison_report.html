@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>OCR+LLM vs VLM — Invoice Extraction Comparison</title>
+<style>
+body { font-family: Arial, sans-serif; font-size: 13px; background: #f5f5f5; margin: 0; padding: 16px; }
+h1 { font-size: 20px; margin-bottom: 4px; }
+.subtitle { color: #555; margin-bottom: 20px; }
+.summary-table, .detail-table { border-collapse: collapse; width: 100%; margin-bottom: 24px; background: #fff; }
+.summary-table th, .summary-table td,
+.detail-table th, .detail-table td { border: 1px solid #ddd; padding: 6px 10px; text-align: left; }
+.summary-table th, .detail-table th { background: #2c3e50; color: #fff; }
+.summary-table tr:nth-child(even) { background: #f9f9f9; }
+.match { background: #d4edda; }
+.mismatch { background: #f8d7da; }
+.missing { color: #999; font-style: italic; }
+.pct-high { color: #27ae60; font-weight: bold; }
+.pct-mid  { color: #e67e22; font-weight: bold; }
+.pct-low  { color: #c0392b; font-weight: bold; }
+.invoice-header { background: #2c3e50; color: #fff; font-weight: bold; padding: 6px 10px;
+                  margin-top: 16px; border-radius: 4px 4px 0 0; }
+details > summary { cursor: pointer; }
+details > summary::-webkit-details-marker { display: none; }
+</style>
+</head>
+<body>
+<h1>OCR+LLM vs VLM — Invoice Extraction Comparison</h1>
+<p class="subtitle">51 invoices &nbsp;|&nbsp; 9 fields each</p>
+
+<h2>Summary — Field Agreement</h2>
+<table class="summary-table">
+<tr><th>Field</th><th>Matching invoices</th><th>Agreement %</th></tr>
+<tr><td>seller_name</td><td>48/51</td><td class='pct-high'>94.1%</td></tr>
+<tr><td>seller_tax_id</td><td>51/51</td><td class='pct-high'>100.0%</td></tr>
+<tr><td>client_name</td><td>47/51</td><td class='pct-high'>92.2%</td></tr>
+<tr><td>client_tax_id</td><td>51/51</td><td class='pct-high'>100.0%</td></tr>
+<tr><td>invoice_number</td><td>51/51</td><td class='pct-high'>100.0%</td></tr>
+<tr><td>invoice_date</td><td>51/51</td><td class='pct-high'>100.0%</td></tr>
+<tr><td>net_worth</td><td>50/51</td><td class='pct-high'>98.0%</td></tr>
+<tr><td>vat</td><td>51/51</td><td class='pct-high'>100.0%</td></tr>
+<tr><td>gross_worth</td><td>51/51</td><td class='pct-high'>100.0%</td></tr>
+<tr style='font-weight:bold'><td>OVERALL</td><td>451/459</td><td class='pct-high'>98.3%</td></tr>
+
+</table>
+
+<h2>Per-Invoice Detail</h2>
+
+<details>
+<summary class="invoice-header">
+  batch1-0331.jpg &nbsp;—&nbsp; <span class="pct-high">9/9 fields match (100%)</span>
+</summary>
+<table class="detail-table">
+<tr><th>Field</th><th></th><th>OCR + LLM</th><th>VLM</th></tr>
+<tr class='match'><td>seller_name</td><td>✓</td><td>Ochoa-Scott</td><td>Ochoa-Scott</td></tr>
+<tr class='match'><td>seller_tax_id</td><td>✓</td><td>921-82-1053</td><td>921-82-1053</td></tr>
+<tr class='match'><td>client_name</td><td>✓</td><td>Green LLC</td><td>Green LLC</td></tr>
+<tr class='match'><td>client_tax_id</td><td>✓</td><td>965-99-1263</td><td>965-99-1263</td></tr>
+<tr class='match'><td>invoice_number</td><td>✓</td><td>94138597</td><td>94138597</td></tr>
+<tr class='match'><td>invoice_date</td><td>✓</td><td>02/05/2018</td><td>02/05/2018</td></tr>
+<tr class='match'><td>net_worth</td><td>✓</td><td>1,612.50</td><td>$ 1 612,50</td></tr>
+<tr class='match'><td>vat</td><td>✓</td><td>161.25</td><td>$ 161,25</td></tr>
+<tr class='match'><td>gross_worth</td><td>✓</td><td>1,773.75</td><td>$ 1 773,75</td></tr>
+
+</table>
+</details>
+
+<details>
+<summary class="invoice-header">
+  batch1-0332.jpg &nbsp;—&nbsp; <span class="pct-high">9/9 fields match (100%)</span>
+</summary>
+<table class="detail-table">
+<tr><th>Field</th><th></th><th>OCR + LLM</th><th>VLM</th></tr>
+<tr class='match'><td>seller_name</td><td>✓</td><td>Chavez Ltd</td><td>Chavez Ltd</td></tr>
+<tr class='match'><td>seller_tax_id</td><td>✓</td><td>904-77-6503</td><td>904-77-6503</td></tr>
+<tr class='match'><td>client_name</td><td>✓</td><td>Roberts Ltd</td><td>Roberts Ltd</td></tr>
+<tr class='match'><td>client_tax_id</td><td>✓</td><td>956-94-0439</td><td>956-94-0439</td></tr>
+<tr class='match'><td>invoice_number</td><td>✓</td><td>13507183</td><td>13507183</td></tr>
+<tr class='match'><td>invoice_date</td><td>✓</td><td>09/09/2015</td><td>09/09/2015</td></tr>
+<tr class='match'><td>net_worth</td><td>✓</td><td>1,026.72</td><td>$ 1 026,72</td></tr>
+<tr class='match'><td>vat</td><td>✓</td><td>102.67</td><td>$ 102,67</td></tr>
+<tr class='match'><td>gross_worth</td><td>✓</td><td>1,129.39</td><td>$ 1 129,39</td></tr>
+
+</table>
+</details>
+
+<details>
+<summary class="invoice-header">
+  batch1-0333.jpg &nbsp;—&nbsp; <span class="pct-high">9/9 fields match (100%)</span>
+</summary>
+<table class="detail-table">
+<tr><th>Field</th><th></th><th>OCR + LLM</th><th>VLM</th></tr>
+<tr class='match'><td>seller_name</td><td>✓</td><td>Solomon, Ford and Ellis</td><td>Solomon, Ford and Ellis</td></tr>
+<tr class='match'><td>seller_tax_id</td><td>✓</td><td>954-73-2478</td><td>954-73-2478</td></tr>
+<tr class='match'><td>client_name</td><td>✓</td><td>Hamilton-Jackson</td><td>Hamilton-Jackson</td></tr>
+<tr class='match'><td>client_tax_id</td><td>✓</td><td>988-96-5706</td><td>988-96-5706</td></tr>
+<tr class='match'><td>invoice_number</td><td>✓</td><td>74819543</td><td>74819543</td></tr>
+<tr class='match'><td>invoice_date</td><td>✓</td><td>10/07/2020</td><td>10/07/2020</td></tr>
+<tr class='match'><td>net_worth</td><td>✓</td><td>125.00</td><td>$ 125,00</td></tr>
+<tr class='match'><td>vat</td><td>✓</td><td>12.50</td><td>$ 12,50</td></tr>
+<tr class='match'><td>gross_worth</td><td>✓</td><td>137.50</td><td>$ 137,50</td></tr>
+
+</table>
+</details>
+
+<details>
+<summary class="invoice-header">
+  batch1-0334.jpg &nbsp;—&nbsp; <span class="pct-high">9/9 fields match (100%)</span>
+</summary>
+<table class="detail-table">
+<tr><th>Field</th><th></th><th>OCR + LLM</th><th>VLM</th></tr>
+<tr class='match'><td>seller_name</td><td>✓</td><td>Duncan Ltd</td><td>Duncan Ltd</td></tr>
+<tr class='match'><td>seller_tax_id</td><td>✓</td><td>964-84-8594</td><td>964-84-8594</td></tr>
+<tr class='match'><td>client_name</td><td>✓</td><td>Edwards-Archer</td><td>Edwards-Archer</td></tr>
+<tr class='match'><td>client_tax_id</td><td>✓</td><td>909-91-4017</td><td>909-91-4017</td></tr>
+<tr class='match'><td>invoice_number</td><td>✓</td><td>65498230</td><td>65498230</td></tr>
+<tr class='match'><td>invoice_date</td><td>✓</td><td>02/16/2021</td><td>02/16/2021</td></tr>
+<tr class='match'><td>net_worth</td><td>✓</td><td>45.50</td><td>$ 45,50</td></tr>
+<tr class='match'><td>vat</td><td>✓</td><td>4.55</td><td>$ 4,55</td></tr>
+<tr class='match'><td>gross_worth</td><td>✓</td><td>50.05</td><td>$ 50,05</td></tr>
+
+</table>
+</details>
+
+<details>
+<summary class="invoice-header">
+  batch1-0335.jpg &nbsp;—&nbsp; <span class="pct-high">9/9 fields match (100%)</span>
+</summary>
+<table class="detail-table">
+<tr><th>Field</th><th></th><th>OCR + LLM</th><th>VLM</th></tr>
+<tr class='match'><td>seller_name</td><td>✓</td><td>Johnson-Brooks</td><td>Johnson-Brooks</td></tr>
+<tr class='match'><td>seller_tax_id</td><td>✓</td><td>964-92-2746</td><td>964-92-2746</td></tr>
+<tr class='match'><td>client_name</td><td>✓</td><td>Proctor, Morgan and Williams</td><td>Proctor, Morgan and Williams</td></tr>
+<tr class='match'><td>client_tax_id</td><td>✓</td><td>939-82-6262</td><td>939-82-6262</td></tr>
+<tr class='match'><td>invoice_number</td><td>✓</td><td>51467723</td><td>51467723</td></tr>
+<tr class='match'><td>invoice_date</td><td>✓</td><td>04/21/2019</td><td>04/21/2019</td></tr>
+<tr class='match'><td>net_worth</td><td>✓</td><td>96 817,20</td><td>$ 96 817,20</td></tr>
+<tr class='match'><td>vat</td><td>✓</td><td>9 681,72</td><td>$ 9 681,72</td></tr>
+<tr class='match'><td>gross_worth</td><td>✓</td><td>106 498,92</td><td>$ 106 498,92</td></tr>
+
+</table>
+</details>
+
+<details>
+<summary class="invoice-header">
+  batch1-0336.jpg &nbsp;—&nbsp; <span class="pct-high">9/9 fields match (100%)</span>
+</summary>
+<table class="detail-table">
+<tr><th>Field</th><th></th><th>OCR + LLM</th><th>VLM</th></tr>
+<tr class='match'><td>seller_name</td><td>✓</td><td>Decker PLC</td><td>Decker PLC</td></tr>
+<tr class='match'><td>seller_tax_id</td><td>✓</td><td>957-87-4031</td><td>957-87-4031</td></tr>
+<tr class='match'><td>client_name</td><td>✓</td><td>Boyle Ltd</td><td>Boyle Ltd</td></tr>
+<tr class='match'><td>client_tax_id</td><td>✓</td><td>993-86-3706</td><td>993-86-3706</td></tr>
+<tr class='match'><td>invoice_number</td><td>✓</td><td>97511742</td><td>97511742</td></tr>
+<tr class='match'><td>invoice_date</td><td>✓</td><td>04/07/2016</td><td>04/07/2016</td></tr>
+<tr class='match'><td>net_worth</td><td>✓</td><td>4,314.93</td><td>$ 4 314,93</td></tr>
+<tr class='match'><td>vat</td><td>✓</td><td>431.49</td><td>$ 431,49</td></tr>
+<tr class='match'><td>gross_worth</td><td>✓</td><td>4,746.42</td><td>$ 4 746,42</td></tr>
+
+</table>
+</details>
+
+<details>
+<summary class="invoice-header">
+  batch1-0337.jpg &nbsp;—&nbsp; <span class="pct-high">9/9 fields match (100%)</span>
+</summary>
+<table class="detail-table">
+<tr><th>Field</th><th></th><th>OCR + LLM</th><th>VLM</th></tr>
+<tr class='match'><td>seller_name</td><td>✓</td><td>Snyder, Bryan and Booth</td><td>Snyder, Bryan and Booth</td></tr>
+<tr class='match'><td>seller_tax_id</td><td>✓</td><td>983-70-0913</td><td>983-70-0913</td></tr>
+<tr class='match'><td>client_name</td><td>✓</td><td>Ashley-Perry</td><td>Ashley-Perry</td></tr>
+<tr class='match'><td>client_tax_id</td><td>✓</td><td>981-88-6259</td><td>981-88-6259</td></tr>
+<tr class='match'><td>invoice_number</td><td>✓</td><td>94098997</td><td>94098997</td></tr>
+<tr class='match'><td>invoice_date</td><td>✓</td><td>10/04/2020</td><td>10/04/2020</td></tr>
+<tr class='match'><td>net_worth</td><td>✓</td><td>13 846,77</td><td>$ 13 846,77</td></tr>
+<tr class='match'><td>vat</td><td>✓</td><td>1 384,68</td><td>$ 1 384,68</td></tr>
+<tr class='match'><td>gross_worth</td><td>✓</td><td>15 231,45</td><td>$ 15 231,45</td></tr>
+
+</table>
+</details>
+
+<details>
+<summary class="invoice-header">
+  batch1-0338.jpg &nbsp;—&nbsp; <span class="pct-high">9/9 fields match (100%)</span>
+</summary>
+<table class="detail-table">
+<tr><th>Field</th><th></th><th>OCR + LLM</th><th>VLM</th></tr>
+<tr class='match'><td>seller_name</td><td>✓</td><td>Bailey PLC</td><td>Bailey PLC</td></tr>
+<tr class='match'><td>seller_tax_id</td><td>✓</td><td>918-95-6591</td><td>918-95-6591</td></tr>
+<tr class='match'><td>client_name</td><td>✓</td><td>Turner Inc</td><td>Turner Inc</td></tr>
+<tr class='match'><td>client_tax_id</td><td>✓</td><td>998-92-7755</td><td>998-92-7755</td></tr>
+<tr class='match'><td>invoice_number</td><td>✓</td><td>11926242</td><td>11926242</td></tr>
+<tr class='match'><td>invoice_date</td><td>✓</td><td>03/01/2012</td><td>03/01/2012</td></tr>
+<tr class='match'><td>net_worth</td><td>✓</td><td>3,340.47</td><td>$ 3 340,47</td></tr>
+<tr class='match'><td>vat</td><td>✓</td><td>334.05</td><td>$ 334,05</td></tr>
+<tr class='match'><td>gross_worth</td><td>✓</td><td>3,674.52</td><td>$ 3 674,52</td></tr>
+
+</table>
+</details>
+
+<details>
+<summary class="invoice-header">
+  batch1-0339.jpg &nbsp;—&nbsp; <span class="pct-high">9/9 fields match (100%)</span>
+</summary>
+<table class="detail-table">
+<tr><th>Field</th><th></th><th>OCR + LLM</th><th>VLM</th></tr>
+<tr class='match'><td>seller_name</td><td>✓</td><td>Rodriguez-Barnett</td><td>Rodriguez-Barnett</td></tr>
+<tr class='match'><td>seller_tax_id</td><td>✓</td><td>986-88-3758</td><td>986-88-3758</td></tr>
+<tr class='match'><td>client_name</td><td>✓</td><td>Le, Lawson and Rios</td><td>Le, Lawson and Rios</td></tr>
+<tr class='match'><td>client_tax_id</td><td>✓</td><td>967-80-5679</td><td>967-80-5679</td></tr>
+<tr class='match'><td>invoice_number</td><td>✓</td><td>48531206</td><td>48531206</td></tr>
+<tr class='match'><td>invoice_date</td><td>✓</td><td>08/03/2019</td><td>08/03/2019</td></tr>
+<tr class='match'><td>net_worth</td><td>✓</td><td>5,587.91</td><td>$ 5 587,91</td></tr>
+<tr class='match'><td>vat</td><td>✓</td><td>558.79</td><td>$ 558,79</td></tr>
+<tr class='match'><td>gross_worth</td><td>✓</td><td>6,146.70</td><td>$ 6 146,70</td></tr>
+
+</table>
+</details>
+
+<details>
+<summary class="invoice-header">
+  batch1-0340.jpg &nbsp;—&nbsp; <span class="pct-high">9/9 fields match (100%)</span>
+</summary>
+<table class="detail-table">
+<tr><th>Field</th><th></th><th>OCR + LLM</th><th>VLM</th></tr>
+<tr class='match'><td>seller_name</td><td>✓</td><td>Daniel-Morrison</td><td>Daniel-Morrison</td></tr>
+<tr class='match'><td>seller_tax_id</td><td>✓</td><td>995-99-6193</td><td>995-99-6193</td></tr>
+<tr class='match'><td>client_name</td><td>✓</td><td>Snyder, Benton and Reed</td><td>Snyder, Benton and Reed</td></tr>
+<tr class='match'><td>client_tax_id</td><td>✓</td><td>999-86-4010</td><td>999-86-4010</td></tr>
+<tr class='match'><td>invoice_number</td><td>✓</td><td>82977013</td><td>82977013</td></tr>
+<tr class='match'><td>invoice_date</td><td>✓</td><td>12/06/2013</td><td>12/06/2013</td></tr>
+<tr class='match'><td>net_worth</td><td>✓</td><td>244.99</td><td>$ 244,99</td></tr>
+<tr class='match'><td>vat</td><td>✓</td><td>24.50</td><td>$ 24,50</td></tr>
+<tr class='match'><td>gross_worth</td><td>✓</td><td>269.49</td><td>$ 269,49</td></tr>
+
+</table>
+</details>
+
+<details>
+<summary class="invoice-header">
+  batch1-0341.jpg &nbsp;—&nbsp; <span class="pct-high">9/9 fields match (100%)</span>
+</summary>
+<table class="detail-table">
+<tr><th>Field</th><th></th><th>OCR + LLM</th><th>VLM</th></tr>
+<tr class='match'><td>seller_name</td><td>✓</td><td>Collins Group</td><td>Collins Group</td></tr>
+<tr class='match'><td>seller_tax_id</td><td>✓</td><td>942-76-9532</td><td>942-76-9532</td></tr>
+<tr class='match'><td>client_name</td><td>✓</td><td>Pope LLC</td><td>Pope LLC</td></tr>
+<tr class='match'><td>client_tax_id</td><td>✓</td><td>918-70-1520</td><td>918-70-1520</td></tr>
+<tr class='match'><td>invoice_number</td><td>✓</td><td>86225018</td><td>86225018</td></tr>
+<tr class='match'><td>invoice_date</td><td>✓</td><td>12/18/2015</td><td>12/18/2015</td></tr>
+<tr class='match'><td>net_worth</td><td>✓</td><td>5,409.72</td><td>$ 5 409,72</td></tr>
+<tr class='match'><td>vat</td><td>✓</td><td>540.97</td><td>$ 540,97</td></tr>
+<tr class='match'><td>gross_worth</td><td>✓</td><td>5,950.69</td><td>$ 5 950,69</td></tr>
+
+</table>
+</details>
+
+<details>
+<summary class="invoice-header">
+  batch1-0342.jpg &nbsp;—&nbsp; <span class="pct-mid">7/9 fields match (78%)</span>
+</summary>
+<table class="detail-table">
+<tr><th>Field</th><th></th><th>OCR + LLM</th><th>VLM</th></tr>
+<tr class='mismatch'><td>seller_name</td><td>✗</td><td>Love Inc Brown and Sons</td><td>Love Inc</td></tr>
+<tr class='match'><td>seller_tax_id</td><td>✓</td><td>960-75-3286</td><td>960-75-3286</td></tr>
+<tr class='mismatch'><td>client_name</td><td>✗</td><td>Client</td><td>Brown and Sons</td></tr>
+<tr class='match'><td>client_tax_id</td><td>✓</td><td>992-88-6386</td><td>992-88-6386</td></tr>
+<tr class='match'><td>invoice_number</td><td>✓</td><td>79064100</td><td>79064100</td></tr>
+<tr class='match'><td>invoice_date</td><td>✓</td><td>05/25/2018</td><td>05/25/2018</td></tr>
+<tr class='match'><td>net_worth</td><td>✓</td><td>84.44</td><td>$ 84,44</td></tr>
+<tr class='match'><td>vat</td><td>✓</td><td>8.44</td><td>$ 8,44</td></tr>
+<tr class='match'><td>gross_worth</td><td>✓</td><td>92.88</td><td>$ 92,88</td></tr>
+
+</table>
+</details>
+
+<details>
+<summary class="invoice-header">
+  batch1-0343.jpg &nbsp;—&nbsp; <span class="pct-high">9/9 fields match (100%)</span>
+</summary>
+<table class="detail-table">
+<tr><th>Field</th><th></th><th>OCR + LLM</th><th>VLM</th></tr>
+<tr class='match'><td>seller_name</td><td>✓</td><td>Williams Group</td><td>Williams Group</td></tr>
+<tr class='match'><td>seller_tax_id</td><td>✓</td><td>930-72-1637</td><td>930-72-1637</td></tr>
+<tr class='match'><td>client_name</td><td>✓</td><td>Frazier-Davis</td><td>Frazier-Davis</td></tr>
+<tr class='match'><td>client_tax_id</td><td>✓</td><td>952-75-5780</td><td>952-75-5780</td></tr>
+<tr class='match'><td>invoice_number</td><td>✓</td><td>69057610</td><td>69057610</td></tr>
+<tr class='match'><td>invoice_date</td><td>✓</td><td>08/20/2013</td><td>08/20/2013</td></tr>
+<tr class='match'><td>net_worth</td><td>✓</td><td>15,936.26</td><td>$ 15 936,26</td></tr>
+<tr class='match'><td>vat</td><td>✓</td><td>1,593.63</td><td>$ 1 593,63</td></tr>
+<tr class='match'><td>gross_worth</td><td>✓</td><td>17,529.89</td><td>$ 17 529,89</td></tr>
+
+</table>
+</details>
+
+<details>
+<summary class="invoice-header">
+  batch1-0344.jpg &nbsp;—&nbsp; <span class="pct-high">9/9 fields match (100%)</span>
+</summary>
+<table class="detail-table">
+<tr><th>Field</th><th></th><th>OCR + LLM</th><th>VLM</th></tr>
+<tr class='match'><td>seller_name</td><td>✓</td><td>Saunders-Lee</td><td>Saunders-Lee</td></tr>
+<tr class='match'><td>seller_tax_id</td><td>✓</td><td>991-83-4896</td><td>991-83-4896</td></tr>
+<tr class='match'><td>client_name</td><td>✓</td><td>Molina Inc</td><td>Molina Inc</td></tr>
+<tr class='match'><td>client_tax_id</td><td>✓</td><td>936-85-0485</td><td>936-85-0485</td></tr>
+<tr class='match'><td>invoice_number</td><td>✓</td><td>85473134</td><td>85473134</td></tr>
+<tr class='match'><td>invoice_date</td><td>✓</td><td>04/24/2017</td><td>04/24/2017</td></tr>
+<tr class='match'><td>net_worth</td><td>✓</td><td>808.87</td><td>$ 808,87</td></tr>
+<tr class='match'><td>vat</td><td>✓</td><td>80.89</td><td>$ 80,89</td></tr>
+<tr class='match'><td>gross_worth</td><td>✓</td><td>889.76</td><td>$ 889,76</td></tr>
+
+</table>
+</details>
+
+<details>
+<summary class="invoice-header">
+  batch1-0345.jpg &nbsp;—&nbsp; <span class="pct-high">9/9 fields match (100%)</span>
+</summary>
+<table class="detail-table">
+<tr><th>Field</th><th></th><th>OCR + LLM</th><th>VLM</th></tr>
+<tr class='match'><td>seller_name</td><td>✓</td><td>Jones and Sons</td><td>Jones and Sons</td></tr>
+<tr class='match'><td>seller_tax_id</td><td>✓</td><td>952-76-3987</td><td>952-76-3987</td></tr>
+<tr class='match'><td>client_name</td><td>✓</td><td>Hamilton-Simmons</td><td>Hamilton-Simmons</td></tr>
+<tr class='match'><td>client_tax_id</td><td>✓</td><td>992-84-7640</td><td>992-84-7640</td></tr>
+<tr class='match'><td>invoice_number</td><td>✓</td><td>92919413</td><td>92919413</td></tr>
+<tr class='match'><td>invoice_date</td><td>✓</td><td>10/04/2020</td><td>10/04/2020</td></tr>
+<tr class='match'><td>net_worth</td><td>✓</td><td>5,992.66</td><td>$ 5 992,66</td></tr>
+<tr class='match'><td>vat</td><td>✓</td><td>599.27</td><td>$ 599,27</td></tr>
+<tr class='match'><td>gross_worth</td><td>✓</td><td>6,591.93</td><td>$ 6 591,93</td></tr>
+
+</table>
+</details>
+
+<details>
+<summary class="invoice-header">
+  batch1-0346.jpg &nbsp;—&nbsp; <span class="pct-high">9/9 fields match (100%)</span>
+</summary>
+<table class="detail-table">
+<tr><th>Field</th><th></th><th>OCR + LLM</th><th>VLM</th></tr>
+<tr class='match'><td>seller_name</td><td>✓</td><td>Moran, Harris and Smith</td><td>Moran, Harris and Smith</td></tr>
+<tr class='match'><td>seller_tax_id</td><td>✓</td><td>907-77-8712</td><td>907-77-8712</td></tr>
+<tr class='match'><td>client_name</td><td>✓</td><td>Hughes-Raymond</td><td>Hughes-Raymond</td></tr>
+<tr class='match'><td>client_tax_id</td><td>✓</td><td>934-84-4841</td><td>934-84-4841</td></tr>
+<tr class='match'><td>invoice_number</td><td>✓</td><td>49380136</td><td>49380136</td></tr>
+<tr class='match'><td>invoice_date</td><td>✓</td><td>02/21/2019</td><td>02/21/2019</td></tr>
+<tr class='match'><td>net_worth</td><td>✓</td><td>173.29</td><td>$ 173,29</td></tr>
+<tr class='match'><td>vat</td><td>✓</td><td>17.33</td><td>$ 17,33</td></tr>
+<tr class='match'><td>gross_worth</td><td>✓</td><td>190.62</td><td>$ 190,62</td></tr>
+
+</table>
+</details>
+
+<details>
+<summary class="invoice-header">
+  batch1-0347.jpg &nbsp;—&nbsp; <span class="pct-high">9/9 fields match (100%)</span>
+</summary>
+<table class="detail-table">
+<tr><th>Field</th><th></th><th>OCR + LLM</th><th>VLM</th></tr>
+<tr class='match'><td>seller_name</td><td>✓</td><td>Henderson, Brown and Carson</td><td>Henderson, Brown and Carson</td></tr>
+<tr class='match'><td>seller_tax_id</td><td>✓</td><td>975-87-2875</td><td>975-87-2875</td></tr>
+<tr class='match'><td>client_name</td><td>✓</td><td>Brown, Dodson and Weaver</td><td>Brown, Dodson and Weaver</td></tr>
+<tr class='match'><td>client_tax_id</td><td>✓</td><td>981-79-3397</td><td>981-79-3397</td></tr>
+<tr class='match'><td>invoice_number</td><td>✓</td><td>89042780</td><td>89042780</td></tr>
+<tr class='match'><td>invoice_date</td><td>✓</td><td>10/16/2015</td><td>10/16/2015</td></tr>
+<tr class='match'><td>net_worth</td><td>✓</td><td>1908.56</td><td>$ 1 908,56</td></tr>
+<tr class='match'><td>vat</td><td>✓</td><td>190.86</td><td>$ 190,86</td></tr>
+<tr class='match'><td>gross_worth</td><td>✓</td><td>2099.42</td><td>$ 2 099,42</td></tr>
+
+</table>
+</details>
+
+<details>
+<summary class="invoice-header">
+  batch1-0348.jpg &nbsp;—&nbsp; <span class="pct-high">8/9 fields match (89%)</span>
+</summary>
+<table class="detail-table">
+<tr><th>Field</th><th></th><th>OCR + LLM</th><th>VLM</th></tr>
+<tr class='match'><td>seller_name</td><td>✓</td><td>Miller Inc</td><td>Miller Inc</td></tr>
+<tr class='match'><td>seller_tax_id</td><td>✓</td><td>938-92-9047</td><td>938-92-9047</td></tr>
+<tr class='mismatch'><td>client_name</td><td>✗</td><td>Conley-Irwin</td><td>USCGC Jordan</td></tr>
+<tr class='match'><td>client_tax_id</td><td>✓</td><td>997-98-1436</td><td>997-98-1436</td></tr>
+<tr class='match'><td>invoice_number</td><td>✓</td><td>50956755</td><td>50956755</td></tr>
+<tr class='match'><td>invoice_date</td><td>✓</td><td>09/06/2019</td><td>09/06/2019</td></tr>
+<tr class='match'><td>net_worth</td><td>✓</td><td>29 049,84</td><td>$ 29 049,84</td></tr>
+<tr class='match'><td>vat</td><td>✓</td><td>2 904,98</td><td>$ 2 904,98</td></tr>
+<tr class='match'><td>gross_worth</td><td>✓</td><td>31 954,82</td><td>$ 31 954,82</td></tr>
+
+</table>
+</details>
+
+<details>
+<summary class="invoice-header">
+  batch1-0349.jpg &nbsp;—&nbsp; <span class="pct-high">9/9 fields match (100%)</span>
+</summary>
+<table class="detail-table">
+<tr><th>Field</th><th></th><th>OCR + LLM</th><th>VLM</th></tr>
+<tr class='match'><td>seller_name</td><td>✓</td><td>Hernandez, Barber and Jones</td><td>Hernandez, Barber and Jones</td></tr>
+<tr class='match'><td>seller_tax_id</td><td>✓</td><td>934-99-4537</td><td>934-99-4537</td></tr>
+<tr class='match'><td>client_name</td><td>✓</td><td>Hall-Skinner</td><td>Hall-Skinner</td></tr>
+<tr class='match'><td>client_tax_id</td><td>✓</td><td>944-87-7634</td><td>944-87-7634</td></tr>
+<tr class='match'><td>invoice_number</td><td>✓</td><td>39571754</td><td>39571754</td></tr>
+<tr class='match'><td>invoice_date</td><td>✓</td><td>07/03/2013</td><td>07/03/2013</td></tr>
+<tr class='match'><td>net_worth</td><td>✓</td><td>6,950.20</td><td>$ 6 950,20</td></tr>
+<tr class='match'><td>vat</td><td>✓</td><td>695.02</td><td>$ 695,02</td></tr>
+<tr class='match'><td>gross_worth</td><td>✓</td><td>7,645.22</td><td>$ 7 645,22</td></tr>
+
+</table>
+</details>
+
+<details>
+<summary class="invoice-header">
+  batch1-0350.jpg &nbsp;—&nbsp; <span class="pct-high">9/9 fields match (100%)</span>
+</summary>
+<table class="detail-table">
+<tr><th>Field</th><th></th><th>OCR + LLM</th><th>VLM</th></tr>
+<tr class='match'><td>seller_name</td><td>✓</td><td>Daniel-Benson</td><td>Daniel-Benson</td></tr>
+<tr class='match'><td>seller_tax_id</td><td>✓</td><td>991-85-2472</td><td>991-85-2472</td></tr>
+<tr class='match'><td>client_name</td><td>✓</td><td>Mcdonald, Jordan and Malone</td><td>Mcdonald, Jordan and Malone</td></tr>
+<tr class='match'><td>client_tax_id</td><td>✓</td><td>925-92-0610</td><td>925-92-0610</td></tr>
+<tr class='match'><td>invoice_number</td><td>✓</td><td>39077025</td><td>39077025</td></tr>
+<tr class='match'><td>invoice_date</td><td>✓</td><td>12/15/2011</td><td>12/15/2011</td></tr>
+<tr class='match'><td>net_worth</td><td>✓</td><td>3,546.94</td><td>$ 3 546,94</td></tr>
+<tr class='match'><td>vat</td><td>✓</td><td>354.69</td><td>$ 354,69</td></tr>
+<tr class='match'><td>gross_worth</td><td>✓</td><td>3,901.63</td><td>$ 3 901,63</td></tr>
+
+</table>
+</details>
+
+<details>
+<summary class="invoice-header">
+  batch1-0351.jpg &nbsp;—&nbsp; <span class="pct-high">9/9 fields match (100%)</span>
+</summary>
+<table class="detail-table">
+<tr><th>Field</th><th></th><th>OCR + LLM</th><th>VLM</th></tr>
+<tr class='match'><td>seller_name</td><td>✓</td><td>Poole-Boyle</td><td>Poole-Boyle</td></tr>
+<tr class='match'><td>seller_tax_id</td><td>✓</td><td>938-78-7124</td><td>938-78-7124</td></tr>
+<tr class='match'><td>client_name</td><td>✓</td><td>Ray, Hurst and Cruz</td><td>Ray, Hurst and Cruz</td></tr>
+<tr class='match'><td>client_tax_id</td><td>✓</td><td>924-90-5219</td><td>924-90-5219</td></tr>
+<tr class='match'><td>invoice_number</td><td>✓</td><td>77015917</td><td>77015917</td></tr>
+<tr class='match'><td>invoice_date</td><td>✓</td><td>12/21/2017</td><td>12/21/2017</td></tr>
+<tr class='match'><td>net_worth</td><td>✓</td><td>99,95</td><td>$ 99,95</td></tr>
+<tr class='match'><td>vat</td><td>✓</td><td>9,99</td><td>$ 9,99</td></tr>
+<tr class='match'><td>gross_worth</td><td>✓</td><td>109,94</td><td>$ 109,94</td></tr>
+
+</table>
+</details>
+
+<details>
+<summary class="invoice-header">
+  batch1-0352.jpg &nbsp;—&nbsp; <span class="pct-high">9/9 fields match (100%)</span>
+</summary>
+<table class="detail-table">
+<tr><th>Field</th><th></th><th>OCR + LLM</th><th>VLM</th></tr>
+<tr class='match'><td>seller_name</td><td>✓</td><td>Fernandez LLC</td><td>Fernandez LLC</td></tr>
+<tr class='match'><td>seller_tax_id</td><td>✓</td><td>984-86-2338</td><td>984-86-2338</td></tr>
+<tr class='match'><td>client_name</td><td>✓</td><td>Brown-Carr</td><td>Brown-Carr</td></tr>
+<tr class='match'><td>client_tax_id</td><td>✓</td><td>906-94-4177</td><td>906-94-4177</td></tr>
+<tr class='match'><td>invoice_number</td><td>✓</td><td>50554106</td><td>50554106</td></tr>
+<tr class='match'><td>invoice_date</td><td>✓</td><td>12/17/2012</td><td>12/17/2012</td></tr>
+<tr class='match'><td>net_worth</td><td>✓</td><td>17,148.75</td><td>$ 17 148,75</td></tr>
+<tr class='match'><td>vat</td><td>✓</td><td>1,714.88</td><td>$ 1 714,88</td></tr>
+<tr class='match'><td>gross_worth</td><td>✓</td><td>18,863.63</td><td>$ 18 863,63</td></tr>
+
+</table>
+</details>
+
+<details>
+<summary class="invoice-header">
+  batch1-0353.jpg &nbsp;—&nbsp; <span class="pct-high">9/9 fields match (100%)</span>
+</summary>
+<table class="detail-table">
+<tr><th>Field</th><th></th><th>OCR + LLM</th><th>VLM</th></tr>
+<tr class='match'><td>seller_name</td><td>✓</td><td>Callahan and Sons</td><td>Callahan and Sons</td></tr>
+<tr class='match'><td>seller_tax_id</td><td>✓</td><td>979-84-7639</td><td>979-84-7639</td></tr>
+<tr class='match'><td>client_name</td><td>✓</td><td>King-Harris</td><td>King-Harris</td></tr>
+<tr class='match'><td>client_tax_id</td><td>✓</td><td>988-88-5388</td><td>988-88-5388</td></tr>
+<tr class='match'><td>invoice_number</td><td>✓</td><td>10819011</td><td>10819011</td></tr>
+<tr class='match'><td>invoice_date</td><td>✓</td><td>02/09/2018</td><td>02/09/2018</td></tr>
+<tr class='match'><td>net_worth</td><td>✓</td><td>510.64</td><td>$ 510,64</td></tr>
+<tr class='match'><td>vat</td><td>✓</td><td>51.06</td><td>$ 51,06</td></tr>
+<tr class='match'><td>gross_worth</td><td>✓</td><td>561.70</td><td>$ 561,70</td></tr>
+
+</table>
+</details>
+
+<details>
+<summary class="invoice-header">
+  batch1-0354.jpg &nbsp;—&nbsp; <span class="pct-high">9/9 fields match (100%)</span>
+</summary>
+<table class="detail-table">
+<tr><th>Field</th><th></th><th>OCR + LLM</th><th>VLM</th></tr>
+<tr class='match'><td>seller_name</td><td>✓</td><td>Garcia Ltd</td><td>Garcia Ltd</td></tr>
+<tr class='match'><td>seller_tax_id</td><td>✓</td><td>996-99-0521</td><td>996-99-0521</td></tr>
+<tr class='match'><td>client_name</td><td>✓</td><td>Anderson, Davidson and Webster</td><td>Anderson, Davidson and Webster</td></tr>
+<tr class='match'><td>client_tax_id</td><td>✓</td><td>977-75-8747</td><td>977-75-8747</td></tr>
+<tr class='match'><td>invoice_number</td><td>✓</td><td>49929761</td><td>49929761</td></tr>
+<tr class='match'><td>invoice_date</td><td>✓</td><td>02/04/2021</td><td>02/04/2021</td></tr>
+<tr class='match'><td>net_worth</td><td>✓</td><td>3,459.66</td><td>$ 3 459,66</td></tr>
+<tr class='match'><td>vat</td><td>✓</td><td>345.97</td><td>$ 345,97</td></tr>
+<tr class='match'><td>gross_worth</td><td>✓</td><td>3,805.63</td><td>$ 3 805,63</td></tr>
+
+</table>
+</details>
+
+<details>
+<summary class="invoice-header">
+  batch1-0355.jpg &nbsp;—&nbsp; <span class="pct-high">9/9 fields match (100%)</span>
+</summary>
+<table class="detail-table">
+<tr><th>Field</th><th></th><th>OCR + LLM</th><th>VLM</th></tr>
+<tr class='match'><td>seller_name</td><td>✓</td><td>Logan, Deleon and Ayers</td><td>Logan, Deleon and Ayers</td></tr>
+<tr class='match'><td>seller_tax_id</td><td>✓</td><td>977-99-2004</td><td>977-99-2004</td></tr>
+<tr class='match'><td>client_name</td><td>✓</td><td>Moyer-Jones</td><td>Moyer-Jones</td></tr>
+<tr class='match'><td>client_tax_id</td><td>✓</td><td>907-98-7260</td><td>907-98-7260</td></tr>
+<tr class='match'><td>invoice_number</td><td>✓</td><td>92179921</td><td>92179921</td></tr>
+<tr class='match'><td>invoice_date</td><td>✓</td><td>10/11/2012</td><td>10/11/2012</td></tr>
+<tr class='match'><td>net_worth</td><td>✓</td><td>241.92</td><td>$ 241,92</td></tr>
+<tr class='match'><td>vat</td><td>✓</td><td>24.19</td><td>$ 24,19</td></tr>
+<tr class='match'><td>gross_worth</td><td>✓</td><td>266.11</td><td>$ 266,11</td></tr>
+
+</table>
+</details>
+
+<details>
+<summary class="invoice-header">
+  batch1-0356.jpg &nbsp;—&nbsp; <span class="pct-high">9/9 fields match (100%)</span>
+</summary>
+<table class="detail-table">
+<tr><th>Field</th><th></th><th>OCR + LLM</th><th>VLM</th></tr>
+<tr class='match'><td>seller_name</td><td>✓</td><td>Peterson LLC</td><td>Peterson LLC</td></tr>
+<tr class='match'><td>seller_tax_id</td><td>✓</td><td>909-90-0060</td><td>909-90-0060</td></tr>
+<tr class='match'><td>client_name</td><td>✓</td><td>Williams, Yang and Jackson</td><td>Williams, Yang and Jackson</td></tr>
+<tr class='match'><td>client_tax_id</td><td>✓</td><td>926-74-8186</td><td>926-74-8186</td></tr>
+<tr class='match'><td>invoice_number</td><td>✓</td><td>23385207</td><td>23385207</td></tr>
+<tr class='match'><td>invoice_date</td><td>✓</td><td>06/23/2012</td><td>06/23/2012</td></tr>
+<tr class='match'><td>net_worth</td><td>✓</td><td>240.00</td><td>$ 240,00</td></tr>
+<tr class='match'><td>vat</td><td>✓</td><td>24.00</td><td>$ 24,00</td></tr>
+<tr class='match'><td>gross_worth</td><td>✓</td><td>264.00</td><td>$ 264,00</td></tr>
+
+</table>
+</details>
+
+<details>
+<summary class="invoice-header">
+  batch1-0357.jpg &nbsp;—&nbsp; <span class="pct-mid">7/9 fields match (78%)</span>
+</summary>
+<table class="detail-table">
+<tr><th>Field</th><th></th><th>OCR + LLM</th><th>VLM</th></tr>
+<tr class='mismatch'><td>seller_name</td><td>✗</td><td>Houston-Brooks Moore, Hill and Ford</td><td>Houston-Brooks</td></tr>
+<tr class='match'><td>seller_tax_id</td><td>✓</td><td>925-75-9384</td><td>925-75-9384</td></tr>
+<tr class='mismatch'><td>client_name</td><td>✗</td><td>Client</td><td>Moore, Hill and Ford</td></tr>
+<tr class='match'><td>client_tax_id</td><td>✓</td><td>968-92-5785</td><td>968-92-5785</td></tr>
+<tr class='match'><td>invoice_number</td><td>✓</td><td>19507687</td><td>19507687</td></tr>
+<tr class='match'><td>invoice_date</td><td>✓</td><td>09/19/2018</td><td>09/19/2018</td></tr>
+<tr class='match'><td>net_worth</td><td>✓</td><td>55,626.97</td><td>$ 55 626,97</td></tr>
+<tr class='match'><td>vat</td><td>✓</td><td>5,562.70</td><td>$ 5 562,70</td></tr>
+<tr class='match'><td>gross_worth</td><td>✓</td><td>61,189.67</td><td>$ 61 189,67</td></tr>
+
+</table>
+</details>
+
+<details>
+<summary class="invoice-header">
+  batch1-0358.jpg &nbsp;—&nbsp; <span class="pct-high">9/9 fields match (100%)</span>
+</summary>
+<table class="detail-table">
+<tr><th>Field</th><th></th><th>OCR + LLM</th><th>VLM</th></tr>
+<tr class='match'><td>seller_name</td><td>✓</td><td>Gardner, Tucker and Martinez</td><td>Gardner, Tucker and Martinez</td></tr>
+<tr class='match'><td>seller_tax_id</td><td>✓</td><td>935-91-0274</td><td>935-91-0274</td></tr>
+<tr class='match'><td>client_name</td><td>✓</td><td>Robbins Group</td><td>Robbins Group</td></tr>
+<tr class='match'><td>client_tax_id</td><td>✓</td><td>968-87-5481</td><td>968-87-5481</td></tr>
+<tr class='match'><td>invoice_number</td><td>✓</td><td>61660848</td><td>61660848</td></tr>
+<tr class='match'><td>invoice_date</td><td>✓</td><td>05/30/2019</td><td>05/30/2019</td></tr>
+<tr class='match'><td>net_worth</td><td>✓</td><td>24.12</td><td>$ 24,12</td></tr>
+<tr class='match'><td>vat</td><td>✓</td><td>2.41</td><td>$ 2,41</td></tr>
+<tr class='match'><td>gross_worth</td><td>✓</td><td>26.53</td><td>$ 26,53</td></tr>
+
+</table>
+</details>
+
+<details>
+<summary class="invoice-header">
+  batch1-0359.jpg &nbsp;—&nbsp; <span class="pct-high">8/9 fields match (89%)</span>
+</summary>
+<table class="detail-table">
+<tr><th>Field</th><th></th><th>OCR + LLM</th><th>VLM</th></tr>
+<tr class='match'><td>seller_name</td><td>✓</td><td>Cook, Bartlett and Giles</td><td>Cook, Bartlett and Giles</td></tr>
+<tr class='match'><td>seller_tax_id</td><td>✓</td><td>974-75-0354</td><td>974-75-0354</td></tr>
+<tr class='match'><td>client_name</td><td>✓</td><td>Smith, Herrera and Graves</td><td>Smith, Herrera and Graves</td></tr>
+<tr class='match'><td>client_tax_id</td><td>✓</td><td>943-83-6136</td><td>943-83-6136</td></tr>
+<tr class='match'><td>invoice_number</td><td>✓</td><td>29534383</td><td>29534383</td></tr>
+<tr class='match'><td>invoice_date</td><td>✓</td><td>05/30/2017</td><td>05/30/2017</td></tr>
+<tr class='mismatch'><td>net_worth</td><td>✗</td><td>362.27</td><td>$ 329,34</td></tr>
+<tr class='match'><td>vat</td><td>✓</td><td>32.93</td><td>$ 32,93</td></tr>
+<tr class='match'><td>gross_worth</td><td>✓</td><td>362.27</td><td>$ 362,27</td></tr>
+
+</table>
+</details>
+
+<details>
+<summary class="invoice-header">
+  batch1-0360.jpg &nbsp;—&nbsp; <span class="pct-high">9/9 fields match (100%)</span>
+</summary>
+<table class="detail-table">
+<tr><th>Field</th><th></th><th>OCR + LLM</th><th>VLM</th></tr>
+<tr class='match'><td>seller_name</td><td>✓</td><td>Mclean Inc</td><td>Mclean Inc</td></tr>
+<tr class='match'><td>seller_tax_id</td><td>✓</td><td>913-81-7541</td><td>913-81-7541</td></tr>
+<tr class='match'><td>client_name</td><td>✓</td><td>Richards and Sons</td><td>Richards and Sons</td></tr>
+<tr class='match'><td>client_tax_id</td><td>✓</td><td>952-95-0332</td><td>952-95-0332</td></tr>
+<tr class='match'><td>invoice_number</td><td>✓</td><td>58126171</td><td>58126171</td></tr>
+<tr class='match'><td>invoice_date</td><td>✓</td><td>08/14/2015</td><td>08/14/2015</td></tr>
+<tr class='match'><td>net_worth</td><td>✓</td><td>30,884.30</td><td>$ 30 884,30</td></tr>
+<tr class='match'><td>vat</td><td>✓</td><td>3,088.43</td><td>$ 3 088,43</td></tr>
+<tr class='match'><td>gross_worth</td><td>✓</td><td>33,972.73</td><td>$ 33 972,73</td></tr>
+
+</table>
+</details>
+
+<details>
+<summary class="invoice-header">
+  batch1-0361.jpg &nbsp;—&nbsp; <span class="pct-high">9/9 fields match (100%)</span>
+</summary>
+<table class="detail-table">
+<tr><th>Field</th><th></th><th>OCR + LLM</th><th>VLM</th></tr>
+<tr class='match'><td>seller_name</td><td>✓</td><td>Johnson-Young</td><td>Johnson-Young</td></tr>
+<tr class='match'><td>seller_tax_id</td><td>✓</td><td>937-77-5283</td><td>937-77-5283</td></tr>
+<tr class='match'><td>client_name</td><td>✓</td><td>Garcia, Meyer and Cook</td><td>Garcia, Meyer and Cook</td></tr>
+<tr class='match'><td>client_tax_id</td><td>✓</td><td>907-73-8031</td><td>907-73-8031</td></tr>
+<tr class='match'><td>invoice_number</td><td>✓</td><td>86575728</td><td>86575728</td></tr>
+<tr class='match'><td>invoice_date</td><td>✓</td><td>11/24/2014</td><td>11/24/2014</td></tr>
+<tr class='match'><td>net_worth</td><td>✓</td><td>906.70</td><td>$ 906,70</td></tr>
+<tr class='match'><td>vat</td><td>✓</td><td>90.67</td><td>$ 90,67</td></tr>
+<tr class='match'><td>gross_worth</td><td>✓</td><td>997.37</td><td>$ 997,37</td></tr>
+
+</table>
+</details>
+
+<details>
+<summary class="invoice-header">
+  batch1-0362.jpg &nbsp;—&nbsp; <span class="pct-high">9/9 fields match (100%)</span>
+</summary>
+<table class="detail-table">
+<tr><th>Field</th><th></th><th>OCR + LLM</th><th>VLM</th></tr>
+<tr class='match'><td>seller_name</td><td>✓</td><td>Smith-Torres</td><td>Smith-Torres</td></tr>
+<tr class='match'><td>seller_tax_id</td><td>✓</td><td>927-81-6187</td><td>927-81-6187</td></tr>
+<tr class='match'><td>client_name</td><td>✓</td><td>Medina, Moss and Martin</td><td>Medina, Moss and Martin</td></tr>
+<tr class='match'><td>client_tax_id</td><td>✓</td><td>915-85-0288</td><td>915-85-0288</td></tr>
+<tr class='match'><td>invoice_number</td><td>✓</td><td>76628307</td><td>76628307</td></tr>
+<tr class='match'><td>invoice_date</td><td>✓</td><td>05/05/2019</td><td>05/05/2019</td></tr>
+<tr class='match'><td>net_worth</td><td>✓</td><td>3,084.91</td><td>$ 3 084,91</td></tr>
+<tr class='match'><td>vat</td><td>✓</td><td>308.49</td><td>$ 308,49</td></tr>
+<tr class='match'><td>gross_worth</td><td>✓</td><td>3,393.40</td><td>$ 3 393,40</td></tr>
+
+</table>
+</details>
+
+<details>
+<summary class="invoice-header">
+  batch1-0363.jpg &nbsp;—&nbsp; <span class="pct-high">9/9 fields match (100%)</span>
+</summary>
+<table class="detail-table">
+<tr><th>Field</th><th></th><th>OCR + LLM</th><th>VLM</th></tr>
+<tr class='match'><td>seller_name</td><td>✓</td><td>Nichols-Powell</td><td>Nichols-Powell</td></tr>
+<tr class='match'><td>seller_tax_id</td><td>✓</td><td>956-84-2083</td><td>956-84-2083</td></tr>
+<tr class='match'><td>client_name</td><td>✓</td><td>Ballard-Henry</td><td>Ballard-Henry</td></tr>
+<tr class='match'><td>client_tax_id</td><td>✓</td><td>923-84-5244</td><td>923-84-5244</td></tr>
+<tr class='match'><td>invoice_number</td><td>✓</td><td>16499996</td><td>16499996</td></tr>
+<tr class='match'><td>invoice_date</td><td>✓</td><td>05/05/2019</td><td>05/05/2019</td></tr>
+<tr class='match'><td>net_worth</td><td>✓</td><td>19.50</td><td>$ 19,50</td></tr>
+<tr class='match'><td>vat</td><td>✓</td><td>1.95</td><td>$ 1,95</td></tr>
+<tr class='match'><td>gross_worth</td><td>✓</td><td>21.45</td><td>$ 21,45</td></tr>
+
+</table>
+</details>
+
+<details>
+<summary class="invoice-header">
+  batch1-0364.jpg &nbsp;—&nbsp; <span class="pct-high">9/9 fields match (100%)</span>
+</summary>
+<table class="detail-table">
+<tr><th>Field</th><th></th><th>OCR + LLM</th><th>VLM</th></tr>
+<tr class='match'><td>seller_name</td><td>✓</td><td>Thomas-Andrade</td><td>Thomas-Andrade</td></tr>
+<tr class='match'><td>seller_tax_id</td><td>✓</td><td>972-90-5571</td><td>972-90-5571</td></tr>
+<tr class='match'><td>client_name</td><td>✓</td><td>Macdonald, Bentley and Nguyen</td><td>Macdonald, Bentley and Nguyen</td></tr>
+<tr class='match'><td>client_tax_id</td><td>✓</td><td>988-84-2670</td><td>988-84-2670</td></tr>
+<tr class='match'><td>invoice_number</td><td>✓</td><td>61113263</td><td>61113263</td></tr>
+<tr class='match'><td>invoice_date</td><td>✓</td><td>02/04/2014</td><td>02/04/2014</td></tr>
+<tr class='match'><td>net_worth</td><td>✓</td><td>23,935.84</td><td>$ 23 935,84</td></tr>
+<tr class='match'><td>vat</td><td>✓</td><td>2,393.58</td><td>$ 2 393,58</td></tr>
+<tr class='match'><td>gross_worth</td><td>✓</td><td>26,329.42</td><td>$ 26 329,42</td></tr>
+
+</table>
+</details>
+
+<details>
+<summary class="invoice-header">
+  batch1-0365.jpg &nbsp;—&nbsp; <span class="pct-high">9/9 fields match (100%)</span>
+</summary>
+<table class="detail-table">
+<tr><th>Field</th><th></th><th>OCR + LLM</th><th>VLM</th></tr>
+<tr class='match'><td>seller_name</td><td>✓</td><td>Lee Inc</td><td>Lee Inc</td></tr>
+<tr class='match'><td>seller_tax_id</td><td>✓</td><td>952-96-9876</td><td>952-96-9876</td></tr>
+<tr class='match'><td>client_name</td><td>✓</td><td>Olsen Ltd</td><td>Olsen Ltd</td></tr>
+<tr class='match'><td>client_tax_id</td><td>✓</td><td>932-73-0621</td><td>932-73-0621</td></tr>
+<tr class='match'><td>invoice_number</td><td>✓</td><td>41887329</td><td>41887329</td></tr>
+<tr class='match'><td>invoice_date</td><td>✓</td><td>11/26/2020</td><td>11/26/2020</td></tr>
+<tr class='match'><td>net_worth</td><td>✓</td><td>17 349,93</td><td>$ 17 349,93</td></tr>
+<tr class='match'><td>vat</td><td>✓</td><td>1 734,99</td><td>$ 1 734,99</td></tr>
+<tr class='match'><td>gross_worth</td><td>✓</td><td>19 084,92</td><td>$ 19 084,92</td></tr>
+
+</table>
+</details>
+
+<details>
+<summary class="invoice-header">
+  batch1-0366.jpg &nbsp;—&nbsp; <span class="pct-high">9/9 fields match (100%)</span>
+</summary>
+<table class="detail-table">
+<tr><th>Field</th><th></th><th>OCR + LLM</th><th>VLM</th></tr>
+<tr class='match'><td>seller_name</td><td>✓</td><td>Williams Ltd</td><td>Williams Ltd</td></tr>
+<tr class='match'><td>seller_tax_id</td><td>✓</td><td>964-85-1307</td><td>964-85-1307</td></tr>
+<tr class='match'><td>client_name</td><td>✓</td><td>Gross PLC</td><td>Gross PLC</td></tr>
+<tr class='match'><td>client_tax_id</td><td>✓</td><td>963-76-2257</td><td>963-76-2257</td></tr>
+<tr class='match'><td>invoice_number</td><td>✓</td><td>74583312</td><td>74583312</td></tr>
+<tr class='match'><td>invoice_date</td><td>✓</td><td>05/05/2015</td><td>05/05/2015</td></tr>
+<tr class='match'><td>net_worth</td><td>✓</td><td>634.36</td><td>$ 634,36</td></tr>
+<tr class='match'><td>vat</td><td>✓</td><td>63.44</td><td>$ 63,44</td></tr>
+<tr class='match'><td>gross_worth</td><td>✓</td><td>697.80</td><td>$ 697,80</td></tr>
+
+</table>
+</details>
+
+<details>
+<summary class="invoice-header">
+  batch1-0367.jpg &nbsp;—&nbsp; <span class="pct-high">9/9 fields match (100%)</span>
+</summary>
+<table class="detail-table">
+<tr><th>Field</th><th></th><th>OCR + LLM</th><th>VLM</th></tr>
+<tr class='match'><td>seller_name</td><td>✓</td><td>Day and Sons</td><td>Day and Sons</td></tr>
+<tr class='match'><td>seller_tax_id</td><td>✓</td><td>908-94-9799</td><td>908-94-9799</td></tr>
+<tr class='match'><td>client_name</td><td>✓</td><td>Phillips, Burton and Mcdaniel</td><td>Phillips, Burton and Mcdaniel</td></tr>
+<tr class='match'><td>client_tax_id</td><td>✓</td><td>932-85-2181</td><td>932-85-2181</td></tr>
+<tr class='match'><td>invoice_number</td><td>✓</td><td>23995139</td><td>23995139</td></tr>
+<tr class='match'><td>invoice_date</td><td>✓</td><td>05/30/2015</td><td>05/30/2015</td></tr>
+<tr class='match'><td>net_worth</td><td>✓</td><td>84,944.82</td><td>$ 84 944,82</td></tr>
+<tr class='match'><td>vat</td><td>✓</td><td>8,494.48</td><td>$ 8 494,48</td></tr>
+<tr class='match'><td>gross_worth</td><td>✓</td><td>93,439.30</td><td>$ 93 439,30</td></tr>
+
+</table>
+</details>
+
+<details>
+<summary class="invoice-header">
+  batch1-0368.jpg &nbsp;—&nbsp; <span class="pct-high">9/9 fields match (100%)</span>
+</summary>
+<table class="detail-table">
+<tr><th>Field</th><th></th><th>OCR + LLM</th><th>VLM</th></tr>
+<tr class='match'><td>seller_name</td><td>✓</td><td>Horne-Fields</td><td>Horne-Fields</td></tr>
+<tr class='match'><td>seller_tax_id</td><td>✓</td><td>964-80-0842</td><td>964-80-0842</td></tr>
+<tr class='match'><td>client_name</td><td>✓</td><td>French-Sullivan</td><td>French-Sullivan</td></tr>
+<tr class='match'><td>client_tax_id</td><td>✓</td><td>905-94-4635</td><td>905-94-4635</td></tr>
+<tr class='match'><td>invoice_number</td><td>✓</td><td>87934175</td><td>87934175</td></tr>
+<tr class='match'><td>invoice_date</td><td>✓</td><td>10/19/2016</td><td>10/19/2016</td></tr>
+<tr class='match'><td>net_worth</td><td>✓</td><td>97,98</td><td>$ 97,98</td></tr>
+<tr class='match'><td>vat</td><td>✓</td><td>9,80</td><td>$ 9,80</td></tr>
+<tr class='match'><td>gross_worth</td><td>✓</td><td>107,78</td><td>$ 107,78</td></tr>
+
+</table>
+</details>
+
+<details>
+<summary class="invoice-header">
+  batch1-0369.jpg &nbsp;—&nbsp; <span class="pct-high">9/9 fields match (100%)</span>
+</summary>
+<table class="detail-table">
+<tr><th>Field</th><th></th><th>OCR + LLM</th><th>VLM</th></tr>
+<tr class='match'><td>seller_name</td><td>✓</td><td>Miller Inc</td><td>Miller Inc</td></tr>
+<tr class='match'><td>seller_tax_id</td><td>✓</td><td>909-72-0896</td><td>909-72-0896</td></tr>
+<tr class='match'><td>client_name</td><td>✓</td><td>Mason, Melton and Matthews</td><td>Mason, Melton and Matthews</td></tr>
+<tr class='match'><td>client_tax_id</td><td>✓</td><td>911-83-0636</td><td>911-83-0636</td></tr>
+<tr class='match'><td>invoice_number</td><td>✓</td><td>64809205</td><td>64809205</td></tr>
+<tr class='match'><td>invoice_date</td><td>✓</td><td>08/18/2014</td><td>08/18/2014</td></tr>
+<tr class='match'><td>net_worth</td><td>✓</td><td>651.15</td><td>$ 651,15</td></tr>
+<tr class='match'><td>vat</td><td>✓</td><td>65.12</td><td>$ 65,12</td></tr>
+<tr class='match'><td>gross_worth</td><td>✓</td><td>716.27</td><td>$ 716,27</td></tr>
+
+</table>
+</details>
+
+<details>
+<summary class="invoice-header">
+  batch1-0370.jpg &nbsp;—&nbsp; <span class="pct-high">9/9 fields match (100%)</span>
+</summary>
+<table class="detail-table">
+<tr><th>Field</th><th></th><th>OCR + LLM</th><th>VLM</th></tr>
+<tr class='match'><td>seller_name</td><td>✓</td><td>Thornton, Franklin and Hamilton</td><td>Thornton, Franklin and Hamilton</td></tr>
+<tr class='match'><td>seller_tax_id</td><td>✓</td><td>998-77-7262</td><td>998-77-7262</td></tr>
+<tr class='match'><td>client_name</td><td>✓</td><td>Farmer, Pennington and Osborn</td><td>Farmer, Pennington and Osborn</td></tr>
+<tr class='match'><td>client_tax_id</td><td>✓</td><td>997-74-8995</td><td>997-74-8995</td></tr>
+<tr class='match'><td>invoice_number</td><td>✓</td><td>11637316</td><td>11637316</td></tr>
+<tr class='match'><td>invoice_date</td><td>✓</td><td>03/21/2015</td><td>03/21/2015</td></tr>
+<tr class='match'><td>net_worth</td><td>✓</td><td>3,763.69</td><td>$ 3,763.69</td></tr>
+<tr class='match'><td>vat</td><td>✓</td><td>376.37</td><td>$ 376.37</td></tr>
+<tr class='match'><td>gross_worth</td><td>✓</td><td>4,140.06</td><td>$ 4,140.06</td></tr>
+
+</table>
+</details>
+
+<details>
+<summary class="invoice-header">
+  batch1-0371.jpg &nbsp;—&nbsp; <span class="pct-high">9/9 fields match (100%)</span>
+</summary>
+<table class="detail-table">
+<tr><th>Field</th><th></th><th>OCR + LLM</th><th>VLM</th></tr>
+<tr class='match'><td>seller_name</td><td>✓</td><td>Lewis and Sons</td><td>Lewis and Sons</td></tr>
+<tr class='match'><td>seller_tax_id</td><td>✓</td><td>988-97-7797</td><td>988-97-7797</td></tr>
+<tr class='match'><td>client_name</td><td>✓</td><td>Hancock LLC</td><td>Hancock LLC</td></tr>
+<tr class='match'><td>client_tax_id</td><td>✓</td><td>982-72-2795</td><td>982-72-2795</td></tr>
+<tr class='match'><td>invoice_number</td><td>✓</td><td>39652805</td><td>39652805</td></tr>
+<tr class='match'><td>invoice_date</td><td>✓</td><td>03/20/2020</td><td>03/20/2020</td></tr>
+<tr class='match'><td>net_worth</td><td>✓</td><td>299.99</td><td>$ 299,99</td></tr>
+<tr class='match'><td>vat</td><td>✓</td><td>30.00</td><td>$ 30,00</td></tr>
+<tr class='match'><td>gross_worth</td><td>✓</td><td>329.99</td><td>$ 329,99</td></tr>
+
+</table>
+</details>
+
+<details>
+<summary class="invoice-header">
+  batch1-0372.jpg &nbsp;—&nbsp; <span class="pct-high">9/9 fields match (100%)</span>
+</summary>
+<table class="detail-table">
+<tr><th>Field</th><th></th><th>OCR + LLM</th><th>VLM</th></tr>
+<tr class='match'><td>seller_name</td><td>✓</td><td>Hart-Wright</td><td>Hart-Wright</td></tr>
+<tr class='match'><td>seller_tax_id</td><td>✓</td><td>953-74-2648</td><td>953-74-2648</td></tr>
+<tr class='match'><td>client_name</td><td>✓</td><td>Foster-Parks</td><td>Foster-Parks</td></tr>
+<tr class='match'><td>client_tax_id</td><td>✓</td><td>943-86-1330</td><td>943-86-1330</td></tr>
+<tr class='match'><td>invoice_number</td><td>✓</td><td>15172184</td><td>15172184</td></tr>
+<tr class='match'><td>invoice_date</td><td>✓</td><td>08/24/2017</td><td>08/24/2017</td></tr>
+<tr class='match'><td>net_worth</td><td>✓</td><td>4,819.90</td><td>$ 4 819,90</td></tr>
+<tr class='match'><td>vat</td><td>✓</td><td>481.99</td><td>$ 481,99</td></tr>
+<tr class='match'><td>gross_worth</td><td>✓</td><td>5,301.89</td><td>$ 5 301,89</td></tr>
+
+</table>
+</details>
+
+<details>
+<summary class="invoice-header">
+  batch1-0373.jpg &nbsp;—&nbsp; <span class="pct-high">9/9 fields match (100%)</span>
+</summary>
+<table class="detail-table">
+<tr><th>Field</th><th></th><th>OCR + LLM</th><th>VLM</th></tr>
+<tr class='match'><td>seller_name</td><td>✓</td><td>Jones-Silva</td><td>Jones-Silva</td></tr>
+<tr class='match'><td>seller_tax_id</td><td>✓</td><td>902-82-9449</td><td>902-82-9449</td></tr>
+<tr class='match'><td>client_name</td><td>✓</td><td>Stafford and Sons</td><td>Stafford and Sons</td></tr>
+<tr class='match'><td>client_tax_id</td><td>✓</td><td>910-94-4040</td><td>910-94-4040</td></tr>
+<tr class='match'><td>invoice_number</td><td>✓</td><td>99454334</td><td>99454334</td></tr>
+<tr class='match'><td>invoice_date</td><td>✓</td><td>07/08/2017</td><td>07/08/2017</td></tr>
+<tr class='match'><td>net_worth</td><td>✓</td><td>96.00</td><td>$ 96,00</td></tr>
+<tr class='match'><td>vat</td><td>✓</td><td>9.60</td><td>$ 9,60</td></tr>
+<tr class='match'><td>gross_worth</td><td>✓</td><td>105.60</td><td>$ 105,60</td></tr>
+
+</table>
+</details>
+
+<details>
+<summary class="invoice-header">
+  batch1-0374.jpg &nbsp;—&nbsp; <span class="pct-mid">7/9 fields match (78%)</span>
+</summary>
+<table class="detail-table">
+<tr><th>Field</th><th></th><th>OCR + LLM</th><th>VLM</th></tr>
+<tr class='mismatch'><td>seller_name</td><td>✗</td><td>Kirby Group Martin-Allison</td><td>Kirby Group</td></tr>
+<tr class='match'><td>seller_tax_id</td><td>✓</td><td>968-79-4900</td><td>968-79-4900</td></tr>
+<tr class='mismatch'><td>client_name</td><td>✗</td><td>Client</td><td>Martin-Allison</td></tr>
+<tr class='match'><td>client_tax_id</td><td>✓</td><td>943-81-3637</td><td>943-81-3637</td></tr>
+<tr class='match'><td>invoice_number</td><td>✓</td><td>87873157</td><td>87873157</td></tr>
+<tr class='match'><td>invoice_date</td><td>✓</td><td>05/09/2017</td><td>05/09/2017</td></tr>
+<tr class='match'><td>net_worth</td><td>✓</td><td>6.00</td><td>$ 6,00</td></tr>
+<tr class='match'><td>vat</td><td>✓</td><td>0.60</td><td>$ 0,60</td></tr>
+<tr class='match'><td>gross_worth</td><td>✓</td><td>6.60</td><td>$ 6,60</td></tr>
+
+</table>
+</details>
+
+<details>
+<summary class="invoice-header">
+  batch1-0375.jpg &nbsp;—&nbsp; <span class="pct-high">9/9 fields match (100%)</span>
+</summary>
+<table class="detail-table">
+<tr><th>Field</th><th></th><th>OCR + LLM</th><th>VLM</th></tr>
+<tr class='match'><td>seller_name</td><td>✓</td><td>Moore, Thomas and Crosby</td><td>Moore, Thomas and Crosby</td></tr>
+<tr class='match'><td>seller_tax_id</td><td>✓</td><td>943-88-9123</td><td>943-88-9123</td></tr>
+<tr class='match'><td>client_name</td><td>✓</td><td>Aguirre Ltd</td><td>Aguirre Ltd</td></tr>
+<tr class='match'><td>client_tax_id</td><td>✓</td><td>924-73-4934</td><td>924-73-4934</td></tr>
+<tr class='match'><td>invoice_number</td><td>✓</td><td>23897213</td><td>23897213</td></tr>
+<tr class='match'><td>invoice_date</td><td>✓</td><td>07/14/2019</td><td>07/14/2019</td></tr>
+<tr class='match'><td>net_worth</td><td>✓</td><td>252.63</td><td>$ 252,63</td></tr>
+<tr class='match'><td>vat</td><td>✓</td><td>25.26</td><td>$ 25,26</td></tr>
+<tr class='match'><td>gross_worth</td><td>✓</td><td>277.89</td><td>$ 277,89</td></tr>
+
+</table>
+</details>
+
+<details>
+<summary class="invoice-header">
+  batch1-0376.jpg &nbsp;—&nbsp; <span class="pct-high">9/9 fields match (100%)</span>
+</summary>
+<table class="detail-table">
+<tr><th>Field</th><th></th><th>OCR + LLM</th><th>VLM</th></tr>
+<tr class='match'><td>seller_name</td><td>✓</td><td>Ross Group</td><td>Ross Group</td></tr>
+<tr class='match'><td>seller_tax_id</td><td>✓</td><td>929-73-9404</td><td>929-73-9404</td></tr>
+<tr class='match'><td>client_name</td><td>✓</td><td>Leblanc and Sons</td><td>LeBlanc and Sons</td></tr>
+<tr class='match'><td>client_tax_id</td><td>✓</td><td>963-87-9848</td><td>963-87-9848</td></tr>
+<tr class='match'><td>invoice_number</td><td>✓</td><td>60518602</td><td>60518602</td></tr>
+<tr class='match'><td>invoice_date</td><td>✓</td><td>08/30/2016</td><td>08/30/2016</td></tr>
+<tr class='match'><td>net_worth</td><td>✓</td><td>2,334.95</td><td>$ 2 334,95</td></tr>
+<tr class='match'><td>vat</td><td>✓</td><td>233.50</td><td>$ 233,50</td></tr>
+<tr class='match'><td>gross_worth</td><td>✓</td><td>2,568.45</td><td>$ 2 568,45</td></tr>
+
+</table>
+</details>
+
+<details>
+<summary class="invoice-header">
+  batch1-0377.jpg &nbsp;—&nbsp; <span class="pct-high">9/9 fields match (100%)</span>
+</summary>
+<table class="detail-table">
+<tr><th>Field</th><th></th><th>OCR + LLM</th><th>VLM</th></tr>
+<tr class='match'><td>seller_name</td><td>✓</td><td>Wilkins Ltd</td><td>Wilkins Ltd</td></tr>
+<tr class='match'><td>seller_tax_id</td><td>✓</td><td>928-96-4400</td><td>928-96-4400</td></tr>
+<tr class='match'><td>client_name</td><td>✓</td><td>Ross Inc</td><td>Ross Inc</td></tr>
+<tr class='match'><td>client_tax_id</td><td>✓</td><td>939-96-7563</td><td>939-96-7563</td></tr>
+<tr class='match'><td>invoice_number</td><td>✓</td><td>35259356</td><td>35259356</td></tr>
+<tr class='match'><td>invoice_date</td><td>✓</td><td>01/20/2018</td><td>01/20/2018</td></tr>
+<tr class='match'><td>net_worth</td><td>✓</td><td>629.80</td><td>$ 629,80</td></tr>
+<tr class='match'><td>vat</td><td>✓</td><td>62.98</td><td>$ 62,98</td></tr>
+<tr class='match'><td>gross_worth</td><td>✓</td><td>692.78</td><td>$ 692,78</td></tr>
+
+</table>
+</details>
+
+<details>
+<summary class="invoice-header">
+  batch1-0378.jpg &nbsp;—&nbsp; <span class="pct-high">9/9 fields match (100%)</span>
+</summary>
+<table class="detail-table">
+<tr><th>Field</th><th></th><th>OCR + LLM</th><th>VLM</th></tr>
+<tr class='match'><td>seller_name</td><td>✓</td><td>Duran Group</td><td>Duran Group</td></tr>
+<tr class='match'><td>seller_tax_id</td><td>✓</td><td>917-88-4853</td><td>917-88-4853</td></tr>
+<tr class='match'><td>client_name</td><td>✓</td><td>Mayer-Bates</td><td>Mayer-Bates</td></tr>
+<tr class='match'><td>client_tax_id</td><td>✓</td><td>954-81-3871</td><td>954-81-3871</td></tr>
+<tr class='match'><td>invoice_number</td><td>✓</td><td>74263194</td><td>74263194</td></tr>
+<tr class='match'><td>invoice_date</td><td>✓</td><td>03/28/2020</td><td>03/28/2020</td></tr>
+<tr class='match'><td>net_worth</td><td>✓</td><td>119,93</td><td>$ 119,93</td></tr>
+<tr class='match'><td>vat</td><td>✓</td><td>11,99</td><td>$ 11,99</td></tr>
+<tr class='match'><td>gross_worth</td><td>✓</td><td>131,92</td><td>$ 131,92</td></tr>
+
+</table>
+</details>
+
+<details>
+<summary class="invoice-header">
+  batch1-0379.jpg &nbsp;—&nbsp; <span class="pct-high">9/9 fields match (100%)</span>
+</summary>
+<table class="detail-table">
+<tr><th>Field</th><th></th><th>OCR + LLM</th><th>VLM</th></tr>
+<tr class='match'><td>seller_name</td><td>✓</td><td>Howell, Underwood and Davis</td><td>Howell, Underwood and Davis</td></tr>
+<tr class='match'><td>seller_tax_id</td><td>✓</td><td>989-83-0730</td><td>989-83-0730</td></tr>
+<tr class='match'><td>client_name</td><td>✓</td><td>Gardner LLC</td><td>Gardner LLC</td></tr>
+<tr class='match'><td>client_tax_id</td><td>✓</td><td>948-94-1459</td><td>948-94-1459</td></tr>
+<tr class='match'><td>invoice_number</td><td>✓</td><td>59051048</td><td>59051048</td></tr>
+<tr class='match'><td>invoice_date</td><td>✓</td><td>12/12/2015</td><td>12/12/2015</td></tr>
+<tr class='match'><td>net_worth</td><td>✓</td><td>267.52</td><td>$ 267,52</td></tr>
+<tr class='match'><td>vat</td><td>✓</td><td>26.75</td><td>$ 26,75</td></tr>
+<tr class='match'><td>gross_worth</td><td>✓</td><td>294.27</td><td>$ 294,27</td></tr>
+
+</table>
+</details>
+
+<details>
+<summary class="invoice-header">
+  batch1-0380.jpg &nbsp;—&nbsp; <span class="pct-high">9/9 fields match (100%)</span>
+</summary>
+<table class="detail-table">
+<tr><th>Field</th><th></th><th>OCR + LLM</th><th>VLM</th></tr>
+<tr class='match'><td>seller_name</td><td>✓</td><td>Montgomery LLC</td><td>Montgomery LLC</td></tr>
+<tr class='match'><td>seller_tax_id</td><td>✓</td><td>924-83-8802</td><td>924-83-8802</td></tr>
+<tr class='match'><td>client_name</td><td>✓</td><td>Campbell-Flores</td><td>Campbell-Flores</td></tr>
+<tr class='match'><td>client_tax_id</td><td>✓</td><td>999-80-5625</td><td>999-80-5625</td></tr>
+<tr class='match'><td>invoice_number</td><td>✓</td><td>13310164</td><td>13310164</td></tr>
+<tr class='match'><td>invoice_date</td><td>✓</td><td>01/16/2020</td><td>01/16/2020</td></tr>
+<tr class='match'><td>net_worth</td><td>✓</td><td>17,045.00</td><td>$ 17 045,00</td></tr>
+<tr class='match'><td>vat</td><td>✓</td><td>1,704.50</td><td>$ 1 704,50</td></tr>
+<tr class='match'><td>gross_worth</td><td>✓</td><td>18,749.50</td><td>$ 18 749,50</td></tr>
+
+</table>
+</details>
+
+<details>
+<summary class="invoice-header">
+  batch1-0381.jpg &nbsp;—&nbsp; <span class="pct-high">9/9 fields match (100%)</span>
+</summary>
+<table class="detail-table">
+<tr><th>Field</th><th></th><th>OCR + LLM</th><th>VLM</th></tr>
+<tr class='match'><td>seller_name</td><td>✓</td><td>Williams PLC</td><td>Williams PLC</td></tr>
+<tr class='match'><td>seller_tax_id</td><td>✓</td><td>995-95-4739</td><td>995-95-4739</td></tr>
+<tr class='match'><td>client_name</td><td>✓</td><td>Mcdonald-Green</td><td>Mcdonald-Green</td></tr>
+<tr class='match'><td>client_tax_id</td><td>✓</td><td>930-74-1829</td><td>930-74-1829</td></tr>
+<tr class='match'><td>invoice_number</td><td>✓</td><td>76272465</td><td>76272465</td></tr>
+<tr class='match'><td>invoice_date</td><td>✓</td><td>01/06/2017</td><td>01/06/2017</td></tr>
+<tr class='match'><td>net_worth</td><td>✓</td><td>604.99</td><td>$ 604,99</td></tr>
+<tr class='match'><td>vat</td><td>✓</td><td>60.50</td><td>$ 60,50</td></tr>
+<tr class='match'><td>gross_worth</td><td>✓</td><td>665.49</td><td>$ 665,49</td></tr>
+
+</table>
+</details>
+
+</body>
+</html>
