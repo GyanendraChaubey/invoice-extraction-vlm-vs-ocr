@@ -1,9 +1,15 @@
 .env
 __pycache__/
 *.pyc
+*.py[codz]
 data/
 data_small/
 data_xs/
 output_claude.csv
 .claude/
 *.docx
+.venv/
+venv/
+*.egg-info/
+.mypy_cache/
+.ruff_cache/
